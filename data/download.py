@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Download South German Credit (UCI 573) into data/raw/.
 
-This script only fetches the public archive. Loading, decoding, and splitting
-the table belong to later lab work.
+This script only fetches the public archive. Loading and decoding live in
+`decision_lab.data`.
 """
 
 from __future__ import annotations
