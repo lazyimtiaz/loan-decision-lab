@@ -10,6 +10,10 @@ build/
 data/raw/*
 !data/raw/.gitkeep
 
+# Local LLM weights (Qwen2.5-1.5B-Instruct Q4_K_M)
+models/*.gguf
+models/*.gguf.partial
+
 # Notebooks and local artifacts
 .ipynb_checkpoints/
 .DS_Store
