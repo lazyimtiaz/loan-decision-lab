@@ -13,8 +13,9 @@ A small, local learning lab around the public South German Credit dataset. You h
 - An exploration notebook at `notebooks/01_explore.ipynb`
 - Tabular training in `src/decision_lab/train.py` and scoring in `src/decision_lab/evaluate.py`
 - Local Qwen2.5-1.5B-Instruct decisions in `src/decision_lab/llm.py`
+- A Streamlit replay UI in `app.py` and `src/decision_lab/replay.py`
 
-The Streamlit replay UI and the fairness report come in later work.
+The fairness report comes in later work.
 
 `personal_status_sex` is decoded and documented. It stays out of the default feature set.
 
@@ -60,6 +61,14 @@ uv run python -m decision_lab.train
 
 This fits a majority baseline, logistic regression, and a random forest on the default features. It writes fitted pipelines to `reports/models/` and metrics to `reports/tabular_metrics.json`. Scores include ROC-AUC, recall on bad loans, and cost at threshold 0.5, plus a threshold chosen on the training fold to minimize cost.
 
+## Replay held-out cases
+
+```bash
+uv run streamlit run app.py
+```
+
+Pick a test-set case, read the applicant facts, and approve or decline. The outcome stays hidden until you decide. Then the app shows logistic and forest probabilities, the true outcome, and running scores for you versus the models.
+
 ## Run the local LLM
 
 This machine uses CPU llama.cpp. No paid APIs.
@@ -92,7 +101,7 @@ Grömping, U. (2019). South German Credit Data: Correcting a Widely Used Data Se
 - `src/decision_lab/train.py` — majority baseline, logistic regression, random forest
 - `src/decision_lab/evaluate.py` — ROC-AUC, recall on bad loans, cost-matrix score, threshold sweep
 - `src/decision_lab/llm.py` — case brief, local llama.cpp call, JSON `{decision, reason}`
-- `src/decision_lab/` — later replay helpers
-- `app.py` — Streamlit replay UI (later)
+- `src/decision_lab/replay.py` — one case: features, your choice, model choices, hidden outcome
+- `app.py` — Streamlit replay UI
 - `notebooks/01_explore.ipynb` — class balance, a few columns, cost of always-approve
 - `reports/` — saved metrics, fitted tabular pipelines, and the LLM comparison
