@@ -14,8 +14,7 @@ A small, local learning lab around the public South German Credit dataset. You h
 - Tabular training in `src/decision_lab/train.py` and scoring in `src/decision_lab/evaluate.py`
 - Local Qwen2.5-1.5B-Instruct decisions in `src/decision_lab/llm.py`
 - A Streamlit replay UI in `app.py` and `src/decision_lab/replay.py`
-
-The fairness report comes in later work.
+- A test-set fairness slice in `reports/fairness_slice.md`
 
 `personal_status_sex` is decoded and documented. It stays out of the default feature set.
 
@@ -80,6 +79,14 @@ uv run python -m decision_lab.llm_eval
 
 The first command downloads Qwen2.5-1.5B-Instruct Q4_K_M into `models/`. The weights stay gitignored. The second command scores a fixed sample of 40 test cases and writes `reports/llm_comparison.json`, including cost against the saved tabular models.
 
+## Fairness slice
+
+```bash
+uv run python -m decision_lab.fairness
+```
+
+On the test set, this reports approval rate and cost by age band and by `foreign_worker`, using each model's saved cost-minimizing threshold. It is a check on the lab, not a production fairness audit.
+
 This is the corrected version of the older Statlog German Credit table, which has known coding errors.
 
 ## Dataset citation
@@ -104,4 +111,4 @@ Grömping, U. (2019). South German Credit Data: Correcting a Widely Used Data Se
 - `src/decision_lab/replay.py` — one case: features, your choice, model choices, hidden outcome
 - `app.py` — Streamlit replay UI
 - `notebooks/01_explore.ipynb` — class balance, a few columns, cost of always-approve
-- `reports/` — saved metrics, fitted tabular pipelines, and the LLM comparison
+- `reports/` — saved metrics, fitted tabular pipelines, the LLM comparison, and the fairness slice
