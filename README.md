@@ -4,15 +4,17 @@ A small, local learning lab around the public South German Credit dataset. You h
 
 **This is a learning lab, not a tool for real lending.** The rows come from a 1970s German bank, bad loans are oversampled, and every applicant in the table was already approved. Do not use this project, its models, or its scores to make credit decisions about real people.
 
-## What this scaffold includes
-
-This repository currently holds the project skeleton:
+## What this repository includes
 
 - Python 3.12 managed with [uv](https://docs.astral.sh/uv/)
 - Package layout under `src/decision_lab/`
 - A download path for South German Credit (UCI id 573)
+- Data loading, label decoding, and a fixed-seed train/test split in `src/decision_lab/data.py`
+- An exploration notebook at `notebooks/01_explore.ipynb`
 
-Data loading, model training, the Streamlit replay UI, the local LLM, and the fairness report come in later work.
+Model training, the Streamlit replay UI, the local LLM, and the fairness report come in later work.
+
+`personal_status_sex` is decoded and documented. It stays out of the default feature set.
 
 ## Setup
 
@@ -38,6 +40,16 @@ That command saves:
 
 Re-run with `--force` to download again. Source page: [South German Credit](https://archive.ics.uci.edu/dataset/573/south+german+credit+update). Direct archive: `https://archive.ics.uci.edu/static/public/573/south+german+credit+update.zip`.
 
+## Load and explore
+
+```bash
+uv sync --group notebook
+uv run python -c "from decision_lab.data import load_decoded, class_counts; print(class_counts(load_decoded()))"
+uv run --group notebook jupyter notebook notebooks/01_explore.ipynb
+```
+
+The loader maps the German column codes to English labels. The train/test split uses seed `42` and keeps the 70/30 good/bad balance.
+
 This is the corrected version of the older Statlog German Credit table, which has known coding errors.
 
 ## Dataset citation
@@ -55,7 +67,8 @@ Grömping, U. (2019). South German Credit Data: Correcting a Widely Used Data Se
 - `README.md` — how to run the lab, dataset citation, and the “not for real lending” note
 - `pyproject.toml` — pandas, scikit-learn, matplotlib, streamlit, llama-cpp-python
 - `data/` — download script for UCI 573
-- `src/decision_lab/` — package for later loading, training, evaluation, replay, and LLM helpers
+- `src/decision_lab/data.py` — load, decode categoricals, train/test split with a fixed seed
+- `src/decision_lab/` — later training, evaluation, replay, and LLM helpers
 - `app.py` — Streamlit replay UI (later)
-- `notebooks/` — exploration notebook (later)
+- `notebooks/01_explore.ipynb` — class balance, a few columns, cost of always-approve
 - `reports/` — saved metrics from a full eval run (later)
