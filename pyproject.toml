@@ -1,0 +1,17 @@
+[project]
+name = "decision-lab"
+version = "0.1.0"
+description = "Local learning lab for scoring loan approve/decline decisions on South German Credit (UCI 573)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "scikit-learn",
+    "matplotlib",
+    "streamlit",
+    "llama-cpp-python",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

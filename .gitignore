@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Downloaded South German Credit files (fetched by data/download.py)
+data/raw/*
+!data/raw/.gitkeep
+
+# Notebooks and local artifacts
+.ipynb_checkpoints/
+.DS_Store
