@@ -1,0 +1,313 @@
+{
+  "seed": 42,
+  "positive_class_for_auc": "bad",
+  "approval_rule": "approve when P(good) >= threshold",
+  "recall_bad": "share of actual bad loans that were declined",
+  "cost": {
+    "approve_bad": 5,
+    "decline_good": 1,
+    "correct": 0
+  },
+  "models": [
+    {
+      "model": "majority",
+      "n_train": 800,
+      "n_test": 200,
+      "features": [
+        "status",
+        "duration",
+        "credit_history",
+        "purpose",
+        "amount",
+        "savings",
+        "employment_duration",
+        "installment_rate",
+        "other_debtors",
+        "present_residence",
+        "property",
+        "age",
+        "other_installment_plans",
+        "housing",
+        "number_credits",
+        "job",
+        "people_liable",
+        "telephone",
+        "foreign_worker"
+      ],
+      "excluded_features": [
+        "personal_status_sex"
+      ],
+      "threshold_0_5": {
+        "train": {
+          "n": 800,
+          "approved": 800,
+          "declined": 0,
+          "approve_bad": 240,
+          "decline_good": 0,
+          "approve_good": 560,
+          "decline_bad": 0,
+          "total_cost": 1200,
+          "mean_cost": 1.5,
+          "approval_rate": 1.0,
+          "default_rate_among_approvals": 0.3,
+          "recall_bad": 0.0,
+          "threshold": 0.5,
+          "roc_auc": 0.5
+        },
+        "test": {
+          "n": 200,
+          "approved": 200,
+          "declined": 0,
+          "approve_bad": 60,
+          "decline_good": 0,
+          "approve_good": 140,
+          "decline_bad": 0,
+          "total_cost": 300,
+          "mean_cost": 1.5,
+          "approval_rate": 1.0,
+          "default_rate_among_approvals": 0.3,
+          "recall_bad": 0.0,
+          "threshold": 0.5,
+          "roc_auc": 0.5
+        }
+      },
+      "cost_min_threshold": {
+        "chosen_on": "train",
+        "threshold": 0.71,
+        "train": {
+          "n": 800,
+          "approved": 0,
+          "declined": 800,
+          "approve_bad": 0,
+          "decline_good": 560,
+          "approve_good": 0,
+          "decline_bad": 240,
+          "total_cost": 560,
+          "mean_cost": 0.7,
+          "approval_rate": 0.0,
+          "default_rate_among_approvals": 0.0,
+          "recall_bad": 1.0,
+          "threshold": 0.71,
+          "roc_auc": 0.5
+        },
+        "test": {
+          "n": 200,
+          "approved": 0,
+          "declined": 200,
+          "approve_bad": 0,
+          "decline_good": 140,
+          "approve_good": 0,
+          "decline_bad": 60,
+          "total_cost": 140,
+          "mean_cost": 0.7,
+          "approval_rate": 0.0,
+          "default_rate_among_approvals": 0.0,
+          "recall_bad": 1.0,
+          "threshold": 0.71,
+          "roc_auc": 0.5
+        }
+      },
+      "model_path": "reports/models/majority.joblib"
+    },
+    {
+      "model": "logistic_regression",
+      "n_train": 800,
+      "n_test": 200,
+      "features": [
+        "status",
+        "duration",
+        "credit_history",
+        "purpose",
+        "amount",
+        "savings",
+        "employment_duration",
+        "installment_rate",
+        "other_debtors",
+        "present_residence",
+        "property",
+        "age",
+        "other_installment_plans",
+        "housing",
+        "number_credits",
+        "job",
+        "people_liable",
+        "telephone",
+        "foreign_worker"
+      ],
+      "excluded_features": [
+        "personal_status_sex"
+      ],
+      "threshold_0_5": {
+        "train": {
+          "n": 800,
+          "approved": 625,
+          "declined": 175,
+          "approve_bad": 116,
+          "decline_good": 51,
+          "approve_good": 509,
+          "decline_bad": 124,
+          "total_cost": 631,
+          "mean_cost": 0.78875,
+          "approval_rate": 0.78125,
+          "default_rate_among_approvals": 0.1856,
+          "recall_bad": 0.5166666666666667,
+          "threshold": 0.5,
+          "roc_auc": 0.8276860119047619
+        },
+        "test": {
+          "n": 200,
+          "approved": 148,
+          "declined": 52,
+          "approve_bad": 25,
+          "decline_good": 17,
+          "approve_good": 123,
+          "decline_bad": 35,
+          "total_cost": 142,
+          "mean_cost": 0.71,
+          "approval_rate": 0.74,
+          "default_rate_among_approvals": 0.16891891891891891,
+          "recall_bad": 0.5833333333333334,
+          "threshold": 0.5,
+          "roc_auc": 0.8208333333333333
+        }
+      },
+      "cost_min_threshold": {
+        "chosen_on": "train",
+        "threshold": 0.83,
+        "train": {
+          "n": 800,
+          "approved": 320,
+          "declined": 480,
+          "approve_bad": 23,
+          "decline_good": 263,
+          "approve_good": 297,
+          "decline_bad": 217,
+          "total_cost": 378,
+          "mean_cost": 0.4725,
+          "approval_rate": 0.4,
+          "default_rate_among_approvals": 0.071875,
+          "recall_bad": 0.9041666666666667,
+          "threshold": 0.83,
+          "roc_auc": 0.8276860119047619
+        },
+        "test": {
+          "n": 200,
+          "approved": 79,
+          "declined": 121,
+          "approve_bad": 6,
+          "decline_good": 67,
+          "approve_good": 73,
+          "decline_bad": 54,
+          "total_cost": 97,
+          "mean_cost": 0.485,
+          "approval_rate": 0.395,
+          "default_rate_among_approvals": 0.0759493670886076,
+          "recall_bad": 0.9,
+          "threshold": 0.83,
+          "roc_auc": 0.8208333333333333
+        }
+      },
+      "model_path": "reports/models/logistic_regression.joblib"
+    },
+    {
+      "model": "random_forest",
+      "n_train": 800,
+      "n_test": 200,
+      "features": [
+        "status",
+        "duration",
+        "credit_history",
+        "purpose",
+        "amount",
+        "savings",
+        "employment_duration",
+        "installment_rate",
+        "other_debtors",
+        "present_residence",
+        "property",
+        "age",
+        "other_installment_plans",
+        "housing",
+        "number_credits",
+        "job",
+        "people_liable",
+        "telephone",
+        "foreign_worker"
+      ],
+      "excluded_features": [
+        "personal_status_sex"
+      ],
+      "threshold_0_5": {
+        "train": {
+          "n": 800,
+          "approved": 560,
+          "declined": 240,
+          "approve_bad": 0,
+          "decline_good": 0,
+          "approve_good": 560,
+          "decline_bad": 240,
+          "total_cost": 0,
+          "mean_cost": 0.0,
+          "approval_rate": 0.7,
+          "default_rate_among_approvals": 0.0,
+          "recall_bad": 1.0,
+          "threshold": 0.5,
+          "roc_auc": 1.0
+        },
+        "test": {
+          "n": 200,
+          "approved": 166,
+          "declined": 34,
+          "approve_bad": 37,
+          "decline_good": 11,
+          "approve_good": 129,
+          "decline_bad": 23,
+          "total_cost": 196,
+          "mean_cost": 0.98,
+          "approval_rate": 0.83,
+          "default_rate_among_approvals": 0.22289156626506024,
+          "recall_bad": 0.38333333333333336,
+          "threshold": 0.5,
+          "roc_auc": 0.8313690476190476
+        }
+      },
+      "cost_min_threshold": {
+        "chosen_on": "train",
+        "threshold": 0.5,
+        "train": {
+          "n": 800,
+          "approved": 560,
+          "declined": 240,
+          "approve_bad": 0,
+          "decline_good": 0,
+          "approve_good": 560,
+          "decline_bad": 240,
+          "total_cost": 0,
+          "mean_cost": 0.0,
+          "approval_rate": 0.7,
+          "default_rate_among_approvals": 0.0,
+          "recall_bad": 1.0,
+          "threshold": 0.5,
+          "roc_auc": 1.0
+        },
+        "test": {
+          "n": 200,
+          "approved": 166,
+          "declined": 34,
+          "approve_bad": 37,
+          "decline_good": 11,
+          "approve_good": 129,
+          "decline_bad": 23,
+          "total_cost": 196,
+          "mean_cost": 0.98,
+          "approval_rate": 0.83,
+          "default_rate_among_approvals": 0.22289156626506024,
+          "recall_bad": 0.38333333333333336,
+          "threshold": 0.5,
+          "roc_auc": 0.8313690476190476
+        }
+      },
+      "model_path": "reports/models/random_forest.joblib"
+    }
+  ]
+}

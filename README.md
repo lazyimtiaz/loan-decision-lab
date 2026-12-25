@@ -11,8 +11,9 @@ A small, local learning lab around the public South German Credit dataset. You h
 - A download path for South German Credit (UCI id 573)
 - Data loading, label decoding, and a fixed-seed train/test split in `src/decision_lab/data.py`
 - An exploration notebook at `notebooks/01_explore.ipynb`
+- Tabular training in `src/decision_lab/train.py` and scoring in `src/decision_lab/evaluate.py`
 
-Model training, the Streamlit replay UI, the local LLM, and the fairness report come in later work.
+The Streamlit replay UI, the local LLM, and the fairness report come in later work.
 
 `personal_status_sex` is decoded and documented. It stays out of the default feature set.
 
@@ -50,6 +51,14 @@ uv run --group notebook jupyter notebook notebooks/01_explore.ipynb
 
 The loader maps the German column codes to English labels. The train/test split uses seed `42` and keeps the 70/30 good/bad balance.
 
+## Train tabular models
+
+```bash
+uv run python -m decision_lab.train
+```
+
+This fits a majority baseline, logistic regression, and a random forest on the default features. It writes fitted pipelines to `reports/models/` and metrics to `reports/tabular_metrics.json`. Scores include ROC-AUC, recall on bad loans, and cost at threshold 0.5, plus a threshold chosen on the training fold to minimize cost.
+
 This is the corrected version of the older Statlog German Credit table, which has known coding errors.
 
 ## Dataset citation
@@ -68,7 +77,9 @@ Grömping, U. (2019). South German Credit Data: Correcting a Widely Used Data Se
 - `pyproject.toml` — pandas, scikit-learn, matplotlib, streamlit, llama-cpp-python
 - `data/` — download script for UCI 573
 - `src/decision_lab/data.py` — load, decode categoricals, train/test split with a fixed seed
-- `src/decision_lab/` — later training, evaluation, replay, and LLM helpers
+- `src/decision_lab/train.py` — majority baseline, logistic regression, random forest
+- `src/decision_lab/evaluate.py` — ROC-AUC, recall on bad loans, cost-matrix score, threshold sweep
+- `src/decision_lab/` — later replay and LLM helpers
 - `app.py` — Streamlit replay UI (later)
 - `notebooks/01_explore.ipynb` — class balance, a few columns, cost of always-approve
-- `reports/` — saved metrics from a full eval run (later)
+- `reports/` — saved metrics and fitted tabular pipelines
