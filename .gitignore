@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Downloaded South German Credit files (fetched by data/download.py)
+data/raw/*
+!data/raw/.gitkeep
+
+# Local LLM weights (Qwen2.5-1.5B-Instruct Q4_K_M)
+models/*.gguf
+models/*.gguf.partial
+
+# Notebooks and local artifacts
+.ipynb_checkpoints/
+.DS_Store

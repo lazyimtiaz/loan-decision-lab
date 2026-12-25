@@ -1,0 +1,468 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct",
+  "quantization": "Q4_K_M",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "backend": "llama-cpp-python CPU",
+  "sample_size": 40,
+  "sample_seed": 42,
+  "split_seed": 42,
+  "sample_class_counts": {
+    "good": 28,
+    "bad": 12
+  },
+  "cost": {
+    "approve_bad": 5,
+    "decline_good": 1,
+    "correct": 0
+  },
+  "parse_failures": 0,
+  "llm": {
+    "n": 40,
+    "approved": 40,
+    "declined": 0,
+    "approve_bad": 12,
+    "decline_good": 0,
+    "approve_good": 28,
+    "decline_bad": 0,
+    "total_cost": 60,
+    "mean_cost": 1.5,
+    "approval_rate": 1.0,
+    "default_rate_among_approvals": 0.3,
+    "recall_bad": 0.0
+  },
+  "always_approve": {
+    "n": 40,
+    "approved": 40,
+    "declined": 0,
+    "approve_bad": 12,
+    "decline_good": 0,
+    "approve_good": 28,
+    "decline_bad": 0,
+    "total_cost": 60,
+    "mean_cost": 1.5,
+    "approval_rate": 1.0,
+    "default_rate_among_approvals": 0.3,
+    "recall_bad": 0.0
+  },
+  "tabular": {
+    "majority": {
+      "threshold_0_5": {
+        "n": 40,
+        "approved": 40,
+        "declined": 0,
+        "approve_bad": 12,
+        "decline_good": 0,
+        "approve_good": 28,
+        "decline_bad": 0,
+        "total_cost": 60,
+        "mean_cost": 1.5,
+        "approval_rate": 1.0,
+        "default_rate_among_approvals": 0.3,
+        "recall_bad": 0.0,
+        "threshold": 0.5
+      },
+      "cost_min_threshold": {
+        "n": 40,
+        "approved": 0,
+        "declined": 40,
+        "approve_bad": 0,
+        "decline_good": 28,
+        "approve_good": 0,
+        "decline_bad": 12,
+        "total_cost": 28,
+        "mean_cost": 0.7,
+        "approval_rate": 0.0,
+        "default_rate_among_approvals": 0.0,
+        "recall_bad": 1.0,
+        "threshold": 0.71
+      }
+    },
+    "logistic_regression": {
+      "threshold_0_5": {
+        "n": 40,
+        "approved": 33,
+        "declined": 7,
+        "approve_bad": 7,
+        "decline_good": 2,
+        "approve_good": 26,
+        "decline_bad": 5,
+        "total_cost": 37,
+        "mean_cost": 0.925,
+        "approval_rate": 0.825,
+        "default_rate_among_approvals": 0.21212121212121213,
+        "recall_bad": 0.4166666666666667,
+        "threshold": 0.5
+      },
+      "cost_min_threshold": {
+        "n": 40,
+        "approved": 22,
+        "declined": 18,
+        "approve_bad": 2,
+        "decline_good": 8,
+        "approve_good": 20,
+        "decline_bad": 10,
+        "total_cost": 18,
+        "mean_cost": 0.45,
+        "approval_rate": 0.55,
+        "default_rate_among_approvals": 0.09090909090909091,
+        "recall_bad": 0.8333333333333334,
+        "threshold": 0.83
+      }
+    },
+    "random_forest": {
+      "threshold_0_5": {
+        "n": 40,
+        "approved": 36,
+        "declined": 4,
+        "approve_bad": 8,
+        "decline_good": 0,
+        "approve_good": 28,
+        "decline_bad": 4,
+        "total_cost": 40,
+        "mean_cost": 1.0,
+        "approval_rate": 0.9,
+        "default_rate_among_approvals": 0.2222222222222222,
+        "recall_bad": 0.3333333333333333,
+        "threshold": 0.5
+      },
+      "cost_min_threshold": {
+        "n": 40,
+        "approved": 36,
+        "declined": 4,
+        "approve_bad": 8,
+        "decline_good": 0,
+        "approve_good": 28,
+        "decline_bad": 4,
+        "total_cost": 40,
+        "mean_cost": 1.0,
+        "approval_rate": 0.9,
+        "default_rate_among_approvals": 0.2222222222222222,
+        "recall_bad": 0.3333333333333333,
+        "threshold": 0.5
+      }
+    }
+  },
+  "cases": [
+    {
+      "sample_index": 0,
+      "decision": "approve",
+      "reason": "All criteria are met, including a good credit history and a low installment rate.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 1,
+      "decision": "approve",
+      "reason": "All criteria are favorable, including a high salary, good credit history, low installment rate, and no debtors.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 2,
+      "decision": "approve",
+      "reason": "All criteria are met, including a good credit history and a low installment rate.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 3,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a low credit utilization rate, and a low amount of debt compared to their income.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 4,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a low credit utilization rate, and a low amount of debt compared to their income.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 5,
+      "decision": "approve",
+      "reason": "All criteria are met, including a high salary and a long duration of employment.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 6,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment duration, no debts, a good credit history, and a low installment rate, suggesting a low risk of default.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 7,
+      "decision": "approve",
+      "reason": "The debtor has a stable income, no previous debt, a good employment history, and a low installment rate, all of which are positive indicators for repayment.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 8,
+      "decision": "approve",
+      "reason": "All criteria are met, including a good salary and employment duration, low installment rate, and no other debts.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 9,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a low installment rate, and a good credit duration, all of which are positive indicators for loan repayment.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 10,
+      "decision": "approve",
+      "reason": "All criteria are met, including a stable income and a low installment rate.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 11,
+      "decision": "approve",
+      "reason": "The debtor has a stable job, low installment rate, and a good credit history, all of which are positive indicators for repayment.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 12,
+      "decision": "approve",
+      "reason": "The debtor has a stable job, no credit history issues, sufficient income, and a low purpose amount, all of which are positive indicators for repayment.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 13,
+      "decision": "approve",
+      "reason": "All criteria are favorable, including a high salary, long duration of employment, low installment rate, and no other debts.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 14,
+      "decision": "approve",
+      "reason": "All criteria are favorable, including a high salary, no debt, stable employment, and a low installment rate.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 15,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment duration, no credit history issues, a low purpose, and a low amount, all of which are positive indicators for repayment.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 16,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a low credit utilization rate, and a low amount borrowed compared to their income.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 17,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a good credit history, a low installment rate, and sufficient savings. The loan amount is reasonable for the purpose of purchasing a car.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 18,
+      "decision": "approve",
+      "reason": "All criteria are met, including a high disposable income and a stable employment history.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 19,
+      "decision": "approve",
+      "reason": "All criteria are met, including a good credit history and a low installment rate.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 20,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment duration, no credit history issues, a low installment rate, and sufficient savings, all of which are positive indicators for loan repayment.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 21,
+      "decision": "approve",
+      "reason": "The debtor has a stable job, no credit history issues, sufficient income, and a low purpose amount, all of which are positive indicators for repayment.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 22,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, no outstanding debts, a low credit score, and a low purpose for the loan.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 23,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a low installment rate, and a low amount of debt compared to their income.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 24,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a good credit duration, a low installment rate, and a low amount of debt compared to their income.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 25,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment duration, a reasonable installment rate, and a history of timely payments, suggesting a low risk of default.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 26,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a low credit utilization rate, and a low purpose for the loan, which suggests a low risk of default.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 27,
+      "decision": "approve",
+      "reason": "All criteria are met, including a high amount and a long duration of employment.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 28,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, no outstanding debts, and a low credit risk.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 29,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a low installment rate, and a positive savings balance, all of which are favorable indicators for loan repayment.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 30,
+      "decision": "approve",
+      "reason": "All criteria are met, including a high salary and a long duration of employment.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 31,
+      "decision": "approve",
+      "reason": "All criteria are met, including a high salary and a long duration of employment.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 32,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a good credit history, a low installment rate, and a low amount of debt compared to their income.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 33,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a good credit history, a low installment rate, and a low amount of debt compared to their income.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 34,
+      "decision": "approve",
+      "reason": "The debtor has a stable income, no previous debt, a good employment history, and a low installment rate.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 35,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a good credit history, a low installment rate, and a low amount of debt compared to their income.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 36,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, a low installment rate, and no other debts, which suggests a low risk of default.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 37,
+      "decision": "approve",
+      "reason": "The debtor has a stable employment history, no outstanding debts, a low installment rate, and a low credit duration, all of which are positive indicators for repayment.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    },
+    {
+      "sample_index": 38,
+      "decision": "approve",
+      "reason": "All criteria are favorable, including a high status of the debtor's checking account, a long credit duration, and a history of compliance with previous or concurrent credit contracts.",
+      "parse_ok": true,
+      "outcome": "good",
+      "cost": 0
+    },
+    {
+      "sample_index": 39,
+      "decision": "approve",
+      "reason": "The debtor has a stable job, no credit history issues, and a low amount of debt.",
+      "parse_ok": true,
+      "outcome": "bad",
+      "cost": 5
+    }
+  ]
+}
